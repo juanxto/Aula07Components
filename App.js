@@ -1,11 +1,39 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text, View, Image, TextInput, Button } from 'react-native';
+import RenderNames from './components/RenderNames';
 
 export default function App() {
+  const[nomePet,setNomePet]=useState('')
+  const[nomeProprPet,setNomeProprPet]=useState('')
+  const[mostrarDados,setMostrarDados]=useState(false)
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Image
+      style={styles.image} 
+      source={require('./assets/images.jpg')}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder='Digite o nome do pet'
+        autoCapitalize='words'
+        maxLength={30}
+        onChangeText={(value)=>setNomePet(value)}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder='Digite o nome do proprietario do pet'
+        autoCapitalize='words'
+        maxLength={30}
+        onChangeText={(value)=>setNomeProprPet(value)}
+      />
+      <Button
+        title='Clique aqui para enviar'
+        color='green'
+        onPress={()=>setMostrarDados(true)}
+      />
+
+      {mostrarDados? <RenderNames nomePet={nomePet} nomeProprPet={nomeProprPet}/>:<Text>Formulario não enviado</Text>}
     </View>
   );
 }
@@ -17,4 +45,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  image:{
+    resizeMode: 'center',
+    width: 250
+  },
+  input:{
+    backgroundColor: 'lightgrey',
+    height: 50,
+    fontSize:15,
+    width: 300,
+    borderRadius:20,
+    paddingLeft:15,
+    marginTop: 10
+  }
 });
